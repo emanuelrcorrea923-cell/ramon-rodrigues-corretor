@@ -1,15 +1,13 @@
 SITE - RAMON RODRIGUES | CORRETOR (CRECI-AM 8550)
 
-Para publicar: envie a pasta inteira (index.html + img/ + videos/) para qualquer hospedagem
-estática (Netlify, Vercel, Hostinger, GitHub Pages).
+Hospedado na Vercel (projeto ramon-rodrigues-corretor), com deploy automático a cada push neste repositório.
 
-VÍDEOS: coloque os arquivos .mp4 baixados do Instagram dentro da pasta videos/ com estes nomes:
-  ramon_reel_parque_ville_orquidea.mp4
-  ramon_reel_altos_do_aleixo_desconto.mp4
-  ramon_reel_casa_propria_douran.mp4
-  ramon_reel_grand_golf.mp4
-  ramon_reel_zenith.mp4
-  ramon_reel_altos_do_aleixo.mp4
-Com os arquivos na pasta, os vídeos tocam dentro do site. Sem eles, o clique abre o Reel no Instagram.
+Como funciona o build (build.sh):
+- copia o index.html para public/
+- baixa as fotos e os 6 vídeos (Reels) do Instagram @rodrigues.corretor_ para public/img e public/videos
+Os links do Instagram usados no build expiram em poucos dias. O site publicado NÃO é afetado
+(os arquivos já ficam salvos na Vercel), mas um novo deploy depois disso pode falhar no download
+dos vídeos. Para trocar ou atualizar vídeos de forma definitiva, coloque os .mp4 numa pasta videos/
+deste repositório e remova as linhas "get videos/..." do build.sh.
 
 WhatsApp configurado: (92) 99246-0606  -> no index.html procure  const WA = '5592992460606'

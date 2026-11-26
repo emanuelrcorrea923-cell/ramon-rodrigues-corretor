@@ -2,6 +2,7 @@
 # Monta o site estático em public/ baixando as fotos e os vídeos do Instagram @rodrigues.corretor_
 set -u
 mkdir -p public/img public/videos
+cp -r videos/. public/videos/ 2>/dev/null || true
 cp index.html public/index.html
 cp -r img/. public/img/ 2>/dev/null || true
 UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
