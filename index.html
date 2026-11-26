@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ramon Rodrigues | Corretor de Imóveis em Manaus</title>
+<meta name="description" content="Ramon Rodrigues, corretor de imóveis em Manaus (CRECI-AM 8550). Minha Casa Minha Vida, FGTS, subsídios e financiamento Caixa. Do primeiro imóvel ao alto padrão.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confiante e próximo — corretor de bairro com postura de marca pessoal
+   IDEA: a placa de "vende-se" + o cartão de visita do corretor, em versão site
+   PICTURE: Ramon em retrato vertical, foto de perfil e os botões de cada empreendimento
+   COLOUR and TYPE: noite escura #0d1117, papel branco, azul elétrico #2f54ff, verde WhatsApp só nos botões de conversa; Archivo largo 800 + Inter
+   LAYOUT: estrutura do template Jenson — hero escuro, números, sobre, serviços, imóveis, vídeos, galeria, chamada final, rodapé */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0d1117);--soft:light-dark(#f3f4f7,#161b24);--ink:light-dark(#0d1117,#eef1f6);
+  --mute:light-dark(#5a6170,#9aa3b2);--line:light-dark(#e3e6ec,#262d3a);
+  --night:#0d1117;--blue:#2f54ff;--blue2:#1f3fe0;--wa:#1fae55;--wa2:#178a43}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,.disp{font-family:Archivo,Inter,sans-serif;font-stretch:112%;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(32px,4.6vw,52px);text-transform:uppercase}
+h3{font-size:20px;font-stretch:105%}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(56px,7vw,104px) max(5vw,16px)}
+.kicker{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 14px}
+.lead{color:var(--mute);max-width:62ch;font-size:17px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:8px;font:600 15px Inter,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s,transform .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8aa0ff;outline-offset:2px}
+.b-blue{background:var(--blue);color:#fff}.b-blue:hover{background:var(--blue2)}
+.b-wa{background:var(--wa);color:#fff}.b-wa:hover{background:var(--wa2)}
+.b-line{border-color:currentColor;background:transparent}
+.ico{width:20px;height:20px;flex:none}
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(13,17,23,.86);backdrop-filter:blur(12px);color:#fff}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 18px Archivo,sans-serif;font-stretch:115%}
+.logo span{display:grid;place-items:center;width:40px;height:40px;border:2px solid #fff;border-radius:6px;font-size:16px}
+.links{display:flex;gap:22px;margin-left:auto;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:15px;opacity:.85}.links a:hover{opacity:1}
+nav .btn{min-height:42px;padding:0 16px}
+/* hero */
+.hero{background:var(--night);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 70% at 80% 30%,rgba(47,84,255,.35),transparent 70%)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(40px,6vw,84px) max(5vw,16px)}
+.who{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.avatar{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid #fff;box-shadow:0 0 0 4px var(--blue)}
+.who b{display:block;font-size:17px}.who small{color:#aab3c5;font-size:14px}
+.verified{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);border-radius:99px;padding:3px 10px;font-size:13px;margin-top:4px}
+.hero h1{font-size:clamp(44px,7.4vw,92px);text-transform:uppercase;letter-spacing:-.01em}
+.hero p.sub{color:#c6cddb;font-size:18px;max-width:46ch;margin:18px 0 26px}
+.quick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:620px}
+.quick a{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);text-decoration:none;transition:background .2s,border-color .2s}
+.quick a:hover{background:rgba(47,84,255,.28);border-color:#6c86ff}
+.quick a b{display:block;font-size:15px}.quick a small{color:#aab3c5;font-size:13px;line-height:1.3}
+.quick .dot{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;background:var(--blue);flex:none}
+.quick .full{grid-column:1/-1;justify-content:center;background:var(--wa);border-color:var(--wa);font-weight:600}
+.quick .full:hover{background:var(--wa2);border-color:var(--wa2)}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;max-width:620px}
+.hero-cta .btn{flex:1 1 220px}
+.portrait{position:relative;justify-self:center;width:min(100%,400px)}
+.portrait img{width:100%;aspect-ratio:9/14;object-fit:cover;border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.tag{position:absolute;left:-18px;bottom:28px;background:#fff;color:#0d1117;border-radius:12px;padding:12px 16px;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.tag b{display:block;font:800 20px Archivo,sans-serif;font-stretch:110%}.tag small{color:#5a6170;font-size:13px}
+.tag2{left:auto;right:-14px;top:24px;bottom:auto}
+/* facts */
+.facts{background:var(--night);color:#fff;border-top:1px solid #222a38}
+.facts{padding:0 max(5vw,16px)}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:28px 0}
+.facts div{padding:6px 18px;border-left:1px solid #2a3343}.facts div:first-child{border:0;padding-left:0}
+.facts b{display:block;font:800 clamp(22px,2.6vw,32px) Archivo,sans-serif;font-stretch:110%}
+.facts span{color:#aab3c5;font-size:14px}
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.about .pics{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.about .pics img{border-radius:14px;aspect-ratio:9/15;object-fit:cover;width:100%}
+.about .pics img:last-child{margin-top:48px}
+.about p{margin:0 0 16px}
+.about .btn{margin-top:8px}
+/* services */
+.services{background:var(--soft)}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:36px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:24px;display:flex;flex-direction:column;gap:10px}
+.card .n{width:44px;height:44px;border-radius:10px;background:var(--blue);color:#fff;display:grid;place-items:center}
+.card p{color:var(--mute);margin:0;font-size:15px;flex:1}
+.card a{font-weight:600;color:var(--blue);text-decoration:none;font-size:15px}
+:root[data-theme=dark] .card a{color:#8aa0ff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .card a{color:#8aa0ff}}
+/* listings */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.props{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:36px}
+.prop{border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;background:var(--bg)}
+.prop .ph{position:relative}
+.prop .ph img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.badge{position:absolute;top:12px;left:12px;background:#fff;color:#0d1117;font-size:13px;font-weight:600;padding:5px 10px;border-radius:99px}
+.badge.hot{background:var(--blue);color:#fff}
+.prop .bd{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prop .loc{color:var(--mute);font-size:14px}
+.prop ul{margin:4px 0 6px;padding-left:18px;font-size:14px;color:var(--mute)}
+.prop .acts{display:flex;gap:8px;margin-top:auto}
+.prop .acts .btn{flex:1;min-height:46px;padding:0 12px;font-size:14px}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+/* videos */
+.videos{background:var(--night);color:#fff}
+.videos .lead{color:#aab3c5}
+.reels{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 18px;margin-top:32px;scrollbar-width:thin}
+.reel{flex:0 0 clamp(220px,24vw,270px);scroll-snap-align:start;position:relative;border-radius:14px;overflow:hidden;background:#1b2230;aspect-ratio:9/16;text-decoration:none;color:#fff}
+.reel img,.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel .ov{position:absolute;inset:auto 0 0 0;padding:16px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-weight:600;font-size:15px;line-height:1.3}
+.reel .ov small{display:block;font-weight:400;color:#c6cddb;font-size:13px;margin-top:4px}
+.play{position:absolute;top:50%;left:50%;translate:-50% -50%;width:64px;height:64px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;transition:scale .2s}
+.reel:hover .play{scale:1.08}
+.reel.playing .play,.reel.playing .ov{display:none}
+.poster{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;background:linear-gradient(160deg,#2f54ff,#0d1117);font:800 26px Archivo,sans-serif;font-stretch:112%;text-transform:uppercase}
+.nav2{display:flex;gap:10px}
+.nav2 button{width:48px;height:48px;border-radius:50%;border:1px solid #3a4456;background:transparent;color:#fff;cursor:pointer;font-size:20px}
+.nav2 button:hover{background:#1b2230}
+/* simulation */
+.sim .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+form{background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:clamp(20px,3vw,32px);display:grid;gap:14px}
+label{font-size:14px;font-weight:600;display:grid;gap:6px}
+input,select{font:16px Inter,sans-serif;min-height:48px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.out{font-size:14px;color:var(--mute)}
+.steps{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:16px}
+.steps li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start}
+.steps i{font-style:normal;width:44px;height:44px;border-radius:50%;border:2px solid var(--blue);display:grid;place-items:center;font-weight:700;color:var(--blue)}
+.steps p{margin:2px 0 0;color:var(--mute);font-size:15px}
+/* gallery */
+.gal{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,16px) 8px}
+.gal img{flex:0 0 auto;height:clamp(240px,30vw,340px);width:auto;border-radius:12px;scroll-snap-align:start;object-fit:cover}
+/* cta */
+.cta{position:relative;background:var(--night);color:#fff;overflow:hidden}
+.cta .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:center}
+.cta::before{content:"";position:absolute;inset:0;background:url(img/decorado.jpg) center/cover;opacity:.22}
+.cta p{color:#c6cddb;max-width:52ch}
+.cta .btns{display:flex;flex-direction:column;gap:12px;min-width:260px}
+/* footer */
+footer{background:#080b10;color:#c6cddb;padding:48px max(5vw,16px) 28px;font-size:15px}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
+footer h4{color:#fff;margin:0 0 12px;font-size:15px}
+footer a{text-decoration:none;display:block;padding:3px 0}footer a:hover{color:#fff}
+.legal{max-width:1240px;margin:32px auto 0;padding-top:20px;border-top:1px solid #1d2430;font-size:13px;color:#7d8697;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.fab{position:fixed;right:18px;bottom:18px;z-index:60;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(31,174,85,.55)}70%{box-shadow:0 0 0 16px rgba(31,174,85,0)}100%{box-shadow:0 0 0 0 rgba(31,174,85,0)}}
+@media(prefers-reduced-motion:reduce){.fab{animation:none}html{scroll-behavior:auto}}
+@media(max-width:1000px){.grid4,.props{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){
+  .hero .wrap,.about .wrap,.sim .wrap,.cta .wrap{grid-template-columns:minmax(0,1fr)}
+  .portrait{order:-1;width:min(100%,320px)}.tag{left:-6px}.tag2{right:-6px}
+  .facts .wrap{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:18px}.facts div:nth-child(3){border:0;padding-left:0}
+  footer .wrap{grid-template-columns:1fr}
+  .links{display:none}nav .btn{margin-left:auto}
+}
+@media(max-width:600px){
+  .quick,.grid4,.props,.row2{grid-template-columns:minmax(0,1fr)}
+  .cta .btns{min-width:0}
+  .about .pics img:last-child{margin-top:28px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#inicio"><span>RR</span>Ramon Rodrigues</a>
+    <div class="links">
+      <a href="#imoveis">Imóveis</a><a href="#servicos">Como ajudo</a><a href="#videos">Vídeos</a><a href="#sobre">Sobre</a><a href="#simulacao">Simulação</a>
+    </div>
+    <a class="btn b-wa" data-wa="Olá Ramon! Vim pelo seu site e quero atendimento." href="#">WhatsApp</a>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <div class="who">
+        <img class="avatar" src="img/ramon_perfil.jpg" alt="Foto de perfil de Ramon Rodrigues">
+        <div><b>@rodrigues.corretor_</b><small>Corretor de imóveis · Manaus, AM</small><br><span class="verified">CRECI-AM 8550</span></div>
+      </div>
+      <h1>Ramon<br>Rodrigues</h1>
+      <p class="sub">Seu próximo imóvel começa aqui. Do primeiro imóvel ao alto padrão, com FGTS, subsídios e financiamento resolvidos junto com você.</p>
+      <div class="quick" id="quick"></div>
+      <div class="hero-cta">
+        <a class="btn b-blue" href="#imoveis">Ver imóveis disponíveis →</a>
+        <a class="btn b-line" href="https://www.instagram.com/rodrigues.corretor_/" target="_blank" rel="noopener">
+          <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Seguir no Instagram</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <img src="img/ramon_sentado.jpg" alt="Ramon Rodrigues em apartamento decorado">
+      <div class="tag"><b>Minha Casa Minha Vida</b><small>Subsídio + FGTS na entrada</small></div>
+      <div class="tag tag2"><b>Financiamento Caixa</b><small>Simulação sem compromisso</small></div>
+    </div>
+  </div>
+</header>
+
+<section class="facts" aria-label="Destaques">
+  <div class="wrap">
+    <div><b>CRECI 8550</b><span>Corretor registrado no Amazonas</span></div>
+    <div><b>4 opções</b><span>Empreendimentos em destaque</span></div>
+    <div><b>Até R$ 65 mil</b><span>Em desconto/subsídio no Parque Ville</span></div>
+    <div><b>Manaus · AM</b><span>Zona Norte, Centro-Sul e Sul</span></div>
+  </div>
+</section>
+
+<section class="band about" id="sobre">
+  <div class="wrap">
+    <div class="pics">
+      <img src="img/ramon_havan.jpg" alt="Ramon visitando empreendimento próximo à Havan">
+      <img src="img/ramon_trabalho.jpg" alt="Mesa de trabalho do Ramon">
+    </div>
+    <div>
+      <p class="kicker">Sobre</p>
+      <h2>Conheça o Ramon</h2>
+      <p class="lead" style="margin-top:20px">Comprar um imóvel é uma das maiores decisões da sua vida, e você merece alguém que trate isso com seriedade.</p>
+      <p>Ramon Rodrigues é corretor de imóveis em Manaus, parceiro da <b>Douran Imóveis</b>, e acompanha cada cliente do primeiro contato até a entrega das chaves. O foco é encontrar a opção que cabe no seu perfil e no seu orçamento, seja para sair do aluguel, morar melhor ou investir.</p>
+      <p>Atendimento com tranquilidade, transparência e segurança em cada etapa: simulação do financiamento, uso do FGTS, enquadramento no Minha Casa Minha Vida e toda a parte de documentação.</p>
+      <a class="btn b-wa" data-wa="Olá Ramon! Quero conversar sobre a compra do meu imóvel." href="#"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg>Falar com o Ramon</a>
+    </div>
+  </div>
+</section>
+
+<section class="band services" id="servicos">
+  <div class="wrap">
+    <p class="kicker">Serviços</p>
+    <h2>Como posso te ajudar?</h2>
+    <div class="grid4" id="services"></div>
+  </div>
+</section>
+
+<section class="band" id="imoveis">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kicker">Imóveis disponíveis</p><h2>Empreendimentos em destaque</h2></div>
+      <a class="btn b-line" href="https://www.instagram.com/rodrigues.corretor_/" target="_blank" rel="noopener">Ver tudo no Instagram →</a>
+    </div>
+    <div class="props" id="props"></div>
+    <p class="note">Condições, valores e disponibilidade sujeitos a alteração pela construtora e análise de crédito. Confirme com o Ramon antes de decidir.</p>
+  </div>
+</section>
+
+<section class="band videos" id="videos">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kicker" style="color:#aab3c5">Vídeos</p><h2>Tour pelos imóveis</h2><p class="lead">Aperte o play e conheça cada empreendimento por dentro, aqui mesmo no site.</p></div>
+      <div class="nav2"><button type="button" id="prev" aria-label="Vídeo anterior">←</button><button type="button" id="next" aria-label="Próximo vídeo">→</button></div>
+    </div>
+    <div class="reels" id="reels" tabindex="0" aria-label="Vídeos dos imóveis"></div>
+  </div>
+</section>
+
+<section class="band sim" id="simulacao">
+  <div class="wrap">
+    <div>
+      <p class="kicker">Simulação</p>
+      <h2>Descubra quanto precisa para sair do aluguel</h2>
+      <p class="lead" style="margin-top:18px">Preencha em 30 segundos. A mensagem já vai pronta para o WhatsApp do Ramon, e ele te responde com a simulação.</p>
+      <ol class="steps">
+        <li><i>1</i><div><b>Você conta seu perfil</b><p>Renda familiar, se tem FGTS e qual região prefere.</p></div></li>
+        <li><i>2</i><div><b>Ramon faz a simulação</b><p>Financiamento Caixa, subsídio do Minha Casa Minha Vida e valor de entrada.</p></div></li>
+        <li><i>3</i><div><b>Visita e chaves na mão</b><p>Visita ao decorado e acompanhamento até a assinatura.</p></div></li>
+      </ol>
+    </div>
+    <form id="simform" novalidate>
+      <label>Seu nome<input id="f-nome" autocomplete="name" placeholder="Como podemos te chamar?"></label>
+      <div class="row2">
+        <label>Renda familiar<select id="f-renda"><option>Até R$ 2.500</option><option>R$ 2.500 a R$ 4.700</option><option>R$ 4.700 a R$ 8.600</option><option>Acima de R$ 8.600</option></select></label>
+        <label>Tem FGTS?<select id="f-fgts"><option>Sim</option><option>Não</option><option>Não sei</option></select></label>
+      </div>
+      <label>Imóvel de interesse<select id="f-imovel"></select></label>
+      <button class="btn b-wa" type="submit"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg>Enviar pelo WhatsApp</button>
+      <p class="out" id="f-out" aria-live="polite">Atendimento pelo WhatsApp (92) 99246-0606.</p>
+    </form>
+  </div>
+</section>
+
+<section aria-label="Galeria" style="padding-bottom:clamp(56px,7vw,104px)">
+  <div class="gal" id="gal"></div>
+</section>
+
+<section class="band cta">
+  <div class="wrap">
+    <div>
+      <h2>Vamos encontrar o seu imóvel</h2>
+      <p>Seja o primeiro apartamento ou um imóvel de alto padrão, o Ramon monta a melhor estratégia de compra para você.</p>
+    </div>
+    <div class="btns">
+      <a class="btn b-wa" data-wa="Olá Ramon! Quero encontrar meu imóvel. Pode me ajudar?" href="#"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg>Chamar no WhatsApp</a>
+      <a class="btn b-line" href="https://www.instagram.com/rodrigues.corretor_/" target="_blank" rel="noopener">@rodrigues.corretor_</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="#inicio" style="color:#fff"><span>RR</span>Ramon Rodrigues</a>
+      <p>Corretor de imóveis · CRECI-AM 8550<br>Parceiro Douran Imóveis · Manaus, AM</p>
+    </div>
+    <div>
+      <h4>Navegação</h4>
+      <a href="#imoveis">Imóveis</a><a href="#servicos">Como ajudo</a><a href="#videos">Vídeos</a><a href="#simulacao">Simulação</a>
+    </div>
+    <div>
+      <h4>Contato</h4>
+      <a data-wa="Olá Ramon! Vim pelo seu site." href="#">WhatsApp (92) 99246-0606</a>
+      <a href="https://www.instagram.com/rodrigues.corretor_/" target="_blank" rel="noopener">Instagram @rodrigues.corretor_</a>
+      <a href="https://linktr.ee/Rodriguesconsultor_" target="_blank" rel="noopener">Linktree</a>
+    </div>
+  </div>
+  <div class="legal"><span>© 2026 Ramon Rodrigues · CRECI-AM 8550</span><span>Imagens e vídeos: Instagram @rodrigues.corretor_</span></div>
+</footer>
+
+<a class="fab" data-wa="Olá Ramon! Vim pelo seu site e quero atendimento." href="#" aria-label="Conversar no WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><use href="#wa"/></svg></a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></symbol></svg>
+
+<script>
+{
+const WA = '5592992460606';
+const IG = 'https://www.instagram.com/rodrigues.corretor_/';
+const wa = msg => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const props = [
+  {id:'orquidea', nome:'Parque Ville Orquídea', img:'img/orquidea.jpg', badge:'Minha Casa Minha Vida', hot:true,
+   loc:'Jardim Manaus · Lago Azul, Zona Norte', itens:['1 e 2 quartos, cerca de 41 m²','Vaga de garagem, piscina e lazer completo','Renda familiar a partir de R$ 2.500','Desconto/subsídio de até R$ 65 mil','FGTS como entrada, parcelas a partir de R$ 650'],
+   reel:'https://www.instagram.com/reel/DgLI6OrIg5Y/'},
+  {id:'altos', nome:'Altos do Aleixo', img:'img/altos_aleixo.jpg', badge:'R$ 35 mil de desconto', hot:true,
+   loc:'Aleixo · próximo à Bola do Coroado', itens:['Condomínio moderno, ótimo para morar ou investir','R$ 35 mil de desconto com pontualidade premiada','ITBI + registro grátis no financiamento Caixa','Condições especiais de entrada'],
+   reel:'https://www.instagram.com/reel/DfrsYrnx4S-/'},
+  {id:'grandgolf', nome:'Grand Golf', img:'img/grandgolf_quarto.jpg', badge:'Lançamento',
+   loc:'Colônia Japonesa · próximo à Havan', itens:['Apartamentos modernos','Área de lazer completa','Perto do Supermercado Nova Era e Baratão da Carne','A melhor oferta é no lançamento'],
+   reel:'https://www.instagram.com/reel/Dci6X78RhDK/'},
+  {id:'zenith', nome:'Zenith Residencial Clube', img:'img/zenith.jpg', badge:'Zona Sul',
+   loc:'André Araújo · Zona Sul', itens:['Residencial clube','Ato a partir de R$ 3 mil','Bônus adimplência de R$ 22 mil','Para morar ou investir'],
+   reel:'https://www.instagram.com/reel/DfcTRrvRcZz/'}
+];
+
+const services = [
+  {t:'Minha Casa Minha Vida', d:'Enquadramento no programa e subsídio do Governo Federal para reduzir o valor do imóvel.', m:'Quero saber se tenho direito ao subsídio do Minha Casa Minha Vida.', i:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>'},
+  {t:'FGTS na entrada', d:'Use seu FGTS para dar a entrada ou amortizar e sair do aluguel mais rápido.', m:'Quero usar meu FGTS na entrada de um imóvel.', i:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>'},
+  {t:'Financiamento Caixa', d:'Simulação completa: entrada, parcelas, juros reduzidos e possibilidade de somar renda.', m:'Quero fazer uma simulação de financiamento.', i:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'},
+  {t:'Do 1º imóvel ao alto padrão', d:'Atendimento para quem compra o primeiro apartamento e para quem busca investir ou subir de padrão.', m:'Busco um imóvel de médio/alto padrão. Pode me ajudar?', i:'<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/>'}
+];
+
+const reels = [
+  {t:'Parque Ville Orquídea', s:'Tour pelo decorado · Zona Norte', img:'img/orquidea.jpg', url:'https://www.instagram.com/reel/DgLI6OrIg5Y/', video:'videos/ramon_reel_parque_ville_orquidea.mp4'},
+  {t:'Altos do Aleixo: R$ 35 mil de desconto', s:'Oportunidade em Manaus', img:'img/altos_aleixo.jpg', url:'https://www.instagram.com/reel/DfrsYrnx4S-/', video:'videos/ramon_reel_altos_do_aleixo_desconto.mp4'},
+  {t:'Realize o sonho da casa própria', s:'Com segurança e a Douran Imóveis', img:'img/ramon_sentado.jpg', url:'https://www.instagram.com/reel/Df5FldjvrVI/', video:'videos/ramon_reel_casa_propria_douran.mp4'},
+  {t:'Grand Golf', s:'A melhor oferta é no lançamento', img:'img/grandgolf_suite.jpg', url:'https://www.instagram.com/reel/Dci6X78RhDK/', video:'videos/ramon_reel_grand_golf.mp4'},
+  {t:'Zenith Residencial Clube', s:'Zona Sul · André Araújo', img:'img/zenith.jpg', url:'https://www.instagram.com/reel/DfcTRrvRcZz/', video:'videos/ramon_reel_zenith.mp4'},
+  {t:'Altos do Aleixo', s:'Perto da Bola do Coroado', img:'img/altos_aleixo2.jpg', url:'https://www.instagram.com/reel/Dcefk6Ov5lB/', video:'videos/ramon_reel_altos_do_aleixo.mp4'}
+];
+
+const gal = ['decorado','grandgolf_quarto','orquidea','grandgolf_suite','altos_aleixo','zenith','ramon_havan'];
+
+const icon = p => '<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round">' + p + '</svg>';
+
+document.getElementById('quick').innerHTML =
+  props.map(p => '<a href="' + wa('Olá Ramon! Vi no seu site e quero saber mais sobre o ' + p.nome + '.') + '" target="_blank" rel="noopener"><span class="dot">' + icon('<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>') + '</span><span><b>' + esc(p.nome) + '</b><small>' + esc(p.loc) + '</small></span></a>').join('') +
+  services.slice(0,2).map(s => '<a href="' + wa('Olá Ramon! ' + s.m) + '" target="_blank" rel="noopener"><span class="dot">' + icon(s.i) + '</span><span><b>' + esc(s.t) + '</b><small>Tirar dúvidas no WhatsApp</small></span></a>').join('') +
+  '<a class="full" href="' + wa('Olá Ramon! Quero fazer uma simulação de financiamento.') + '" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" fill="currentColor"><use href="#wa"/></svg>Fazer minha simulação grátis</a>';
+
+document.getElementById('services').innerHTML = services.map(s =>
+  '<div class="card"><span class="n">' + icon(s.i) + '</span><h3>' + esc(s.t) + '</h3><p>' + esc(s.d) + '</p><a href="' + wa('Olá Ramon! ' + s.m) + '" target="_blank" rel="noopener">Falar sobre isso →</a></div>').join('');
+
+document.getElementById('props').innerHTML = props.map(p =>
+  '<article class="prop"><div class="ph"><img src="' + p.img + '" alt="' + esc(p.nome) + '"><span class="badge' + (p.hot ? ' hot' : '') + '">' + esc(p.badge) + '</span></div>' +
+  '<div class="bd"><h3>' + esc(p.nome) + '</h3><div class="loc">📍 ' + esc(p.loc) + '</div><ul>' + p.itens.map(i => '<li>' + esc(i) + '</li>').join('') + '</ul>' +
+  '<div class="acts"><a class="btn b-wa" href="' + wa('Olá Ramon! Tenho interesse no ' + p.nome + '. Pode me passar valores e disponibilidade?') + '" target="_blank" rel="noopener">Tenho interesse</a>' +
+  '<a class="btn b-line" href="#videos" data-play="' + p.id + '" aria-label="Ver vídeo do ' + esc(p.nome) + '">Vídeo</a></div></div></article>').join('');
+
+const playSvg = '<svg width="24" height="24" viewBox="0 0 24 24" fill="#0d1117"><path d="M8 5v14l11-7z"/></svg>';
+const reelBox = document.getElementById('reels');
+reelBox.innerHTML = reels.map((r, i) =>
+  '<a class="reel" href="' + r.url + '" target="_blank" rel="noopener" data-i="' + i + '">' +
+  (r.img ? '<img src="' + r.img + '" alt="">' : '<div class="poster">' + esc(r.t) + '</div>') +
+  '<span class="play">' + playSvg + '</span><span class="ov">' + esc(r.t) + '<small>' + esc(r.s) + '</small></span></a>').join('');
+
+/* Toca o vídeo no próprio site quando o arquivo existe em videos/; se não existir, abre o Reel no Instagram */
+reels.forEach((r, i) => {
+  const v = document.createElement('video');
+  v.preload = 'metadata'; v.src = r.video;
+  v.addEventListener('loadedmetadata', () => { r.ok = true; }, {once:true});
+});
+reelBox.addEventListener('click', e => {
+  const a = e.target.closest('.reel'); if (!a) return;
+  const r = reels[a.dataset.i]; if (!r.ok) return;
+  e.preventDefault();
+  if (a.classList.contains('playing')) return;
+  a.classList.add('playing');
+  const v = document.createElement('video');
+  v.src = r.video; v.controls = true; v.playsInline = true; v.autoplay = true;
+  a.appendChild(v);
+  v.play().catch(() => {});
+});
+const step = d => { const c = reelBox.querySelector('.reel'); reelBox.scrollBy({left: d * ((c ? c.offsetWidth : 260) + 16), behavior:'smooth'}); };
+document.getElementById('prev').onclick = () => step(-1);
+document.getElementById('next').onclick = () => step(1);
+reelBox.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+
+const map={orquidea:0,altos:1,grandgolf:3,zenith:4};
+document.getElementById('props').addEventListener('click',e=>{const b=e.target.closest('[data-play]');if(!b)return;const a=reelBox.querySelectorAll('.reel')[map[b.dataset.play]];if(a){setTimeout(()=>{a.scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'});a.click();},500);}});
+document.getElementById('gal').innerHTML = gal.map(g => '<img src="img/' + g + '.jpg" alt="">').join('');
+
+document.querySelectorAll('[data-wa]').forEach(a => { a.href = wa(a.dataset.wa); a.target = '_blank'; a.rel = 'noopener'; });
+
+const sel = document.getElementById('f-imovel');
+sel.innerHTML = props.map(p => '<option>' + esc(p.nome) + '</option>').join('') + '<option>Ainda não sei, quero indicação</option>';
+document.getElementById('simform').addEventListener('submit', e => {
+  e.preventDefault();
+  const nome = document.getElementById('f-nome').value.trim();
+  const msg = 'Olá Ramon! ' + (nome ? 'Meu nome é ' + nome + '. ' : '') + 'Quero fazer uma simulação.\n' +
+    '• Renda familiar: ' + document.getElementById('f-renda').value + '\n' +
+    '• Tenho FGTS: ' + document.getElementById('f-fgts').value + '\n' +
+    '• Imóvel de interesse: ' + sel.value;
+  const url = wa(msg);
+  const out = document.getElementById('f-out');
+  out.innerHTML = 'Mensagem pronta. <a href="' + url + '" target="_blank" rel="noopener" style="color:var(--wa);font-weight:600">Abrir o WhatsApp e enviar →</a>';
+  try { window.open(url, '_blank'); } catch (err) {}
+});
+}
+</script>
+</body>
+</html>
